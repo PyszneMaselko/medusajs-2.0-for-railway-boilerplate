@@ -16,8 +16,7 @@ COPY package*.json ./
 # Instalujemy wszystkie paczki z notatek
 RUN npm install openai \
     docx \
-    libreoffice-convert \
-    @rsc-labs/medusa-documents-v2@0.2.11 --legacy-peer-deps
+    libreoffice-convert
 
 # Instalacja pozostałych zależności projektu
 RUN npm install
