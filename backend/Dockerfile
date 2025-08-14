@@ -1,7 +1,7 @@
-# Używamy Node.js + Debian (łatwy dostęp do apt)
-FROM node:18-bullseye
+# Node.js 20 na Debianie
+FROM node:20-bullseye
 
-# Instalujemy LibreOffice i zależności systemowe
+# Instalacja LibreOffice
 RUN apt-get update && \
     apt-get install -y libreoffice && \
     apt-get clean && \
@@ -10,22 +10,17 @@ RUN apt-get update && \
 # Katalog roboczy
 WORKDIR /app
 
-# Kopiujemy pliki package.json
+# Kopiujemy pliki package.json i package-lock.json
 COPY package*.json ./
 
-# Instalujemy wszystkie paczki z notatek
-RUN npm install openai \
-    docx \
-    libreoffice-convert
-
-# Instalacja pozostałych zależności projektu
+# Instalacja zależności projektu
 RUN npm install
 
-# Kopiujemy resztę kodu
+# Kopiujemy resztę kodu backendu
 COPY . .
 
-# Otwieramy port dla Medusy
+# Otwieramy port
 EXPOSE 9000
 
-# Komenda startowa
+# Uruchamiamy Medusę
 CMD ["npx", "medusa", "start"]
