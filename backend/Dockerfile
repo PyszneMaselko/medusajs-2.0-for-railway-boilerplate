@@ -1,5 +1,5 @@
-# Node.js 20 na Debianie
-FROM node:20-bullseye
+# Node.js 22 na Debian Bullseye
+FROM node:22-bullseye
 
 # Instalacja LibreOffice
 RUN apt-get update && \
@@ -10,17 +10,17 @@ RUN apt-get update && \
 # Katalog roboczy
 WORKDIR /app
 
-# Kopiujemy pliki package.json i package-lock.json
+# Kopiujemy pliki zależności
 COPY package*.json ./
 
-# Instalacja zależności projektu
+# Instalacja zależności
 RUN npm install
 
-# Kopiujemy resztę kodu backendu
+# Kopiujemy resztę kodu
 COPY . .
 
 # Otwieramy port
 EXPOSE 9000
 
-# Uruchamiamy Medusę
-CMD ["npx", "medusa", "start"]
+# Uruchamiamy dokładnie to, co w package.json
+CMD ["npm", "start"]
