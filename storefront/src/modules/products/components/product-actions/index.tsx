@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@medusajs/ui"
+import { Button, Input } from "@medusajs/ui"
 import { isEqual } from "lodash"
 import { useParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
@@ -13,6 +13,8 @@ import MobileActions from "./mobile-actions"
 import ProductPrice from "../product-price"
 import { addToCart } from "@lib/data/cart"
 import { HttpTypes } from "@medusajs/types"
+
+import { FormFieldsType } from "../../../../types/global"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -103,14 +105,30 @@ export default function ProductActions({
       variantId: selectedVariant.id,
       quantity: 1,
       countryCode,
+      //testData
+      formFields,
+      //testData
     })
 
     setIsAdding(false)
   }
 
+  const nameRef = useRef<HTMLInputElement | null>(null)
+  const surnameRef = useRef<HTMLInputElement | null>(null)
+  const messageRef = useRef<HTMLInputElement | null>(null)
+
+  const formFields: FormFieldsType = {
+    name: nameRef.current?.value || "not given Name",
+    surname: surnameRef.current?.value || "not given Surname",
+    message: messageRef.current?.value || "not given Message",
+  }
+
   return (
     <>
       <div className="flex flex-col gap-y-2" ref={actionsRef}>
+        <Input placeholder="Name" id="name" ref={nameRef} />
+        <Input placeholder="Surname" id="surname" ref={surnameRef} />
+        <Input placeholder="Message" id="message" ref={messageRef} />
         <div>
           {(product.variants?.length ?? 0) > 1 && (
             <div className="flex flex-col gap-y-4">
@@ -146,8 +164,8 @@ export default function ProductActions({
           {!selectedVariant
             ? "Select variant"
             : !inStock
-            ? "Out of stock"
-            : "Add to cart"}
+              ? "Out of stock"
+              : "Add to cart"}
         </Button>
         <MobileActions
           product={product}

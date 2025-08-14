@@ -72,10 +72,12 @@ export async function addToCart({
   variantId,
   quantity,
   countryCode,
+  formFields,
 }: {
   variantId: string
   quantity: number
   countryCode: string
+  formFields?: Record<string, string | undefined>
 }) {
   if (!variantId) {
     throw new Error("Missing variant ID when adding to cart")
@@ -92,6 +94,7 @@ export async function addToCart({
       {
         variant_id: variantId,
         quantity,
+        metadata: formFields,
       },
       {},
       getAuthHeaders()

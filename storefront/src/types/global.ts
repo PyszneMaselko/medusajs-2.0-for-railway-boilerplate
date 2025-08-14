@@ -14,3 +14,9 @@ export type VariantPrice = {
   price_type: string
   percentage_diff: string
 }
+
+export type FormFieldsType = {
+  name: string,
+  surname: string,
+  message: string,
+}

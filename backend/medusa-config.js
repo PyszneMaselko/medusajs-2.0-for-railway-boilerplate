@@ -1,4 +1,4 @@
-import { loadEnv, Modules, defineConfig } from '@medusajs/utils';
+import { loadEnv, Modules, defineConfig, ContainerRegistrationKeys  } from '@medusajs/utils';
 import {
   ADMIN_CORS,
   AUTH_CORS,
@@ -51,6 +51,31 @@ const medusaConfig = {
   },
   modules: [
     {
+      resolve: "./src/modules/documents",
+    },
+    {
+      resolve: "./src/modules/prompts",
+    },
+    {
+      resolve: "@medusajs/medusa/file",
+      options: {
+        providers: [
+          {
+            resolve: "@medusajs/medusa/file-s3",
+            id: "s3",
+            options: {
+              file_url: process.env.S3_FILE_URL,
+              access_key_id: process.env.S3_ACCESS_KEY_ID,
+              secret_access_key: process.env.S3_SECRET_ACCESS_KEY,
+              region: process.env.S3_REGION,
+              bucket: process.env.S3_BUCKET,
+              endpoint: process.env.S3_ENDPOINT,
+              // other options...
+            },
+          }]
+      }
+    },
+    {
       key: Modules.FILE,
       resolve: '@medusajs/file',
       options: {
@@ -74,6 +99,37 @@ const medusaConfig = {
           }])
         ]
       }
+    },
+    {
+      resolve: "@medusajs/medusa/fulfillment",
+      options: {
+        providers: [
+          {
+            resolve: "@medusajs/medusa/fulfillment-manual",
+            id: "manual",
+          },
+          {
+            resolve: "./src/modules/digital-product-fulfillment",
+            id: "digital",
+          },
+        ],
+      },
+    },
+    {
+      resolve: "@medusajs/medusa/auth",
+      dependencies: [Modules.CACHE, ContainerRegistrationKeys.LOGGER],
+      options: {
+        providers: [
+          // other providers...
+          {
+            resolve: "@medusajs/medusa/auth-emailpass",
+            id: "emailpass",
+            options: {
+              // options...
+            },
+          },
+        ],
+      },
     },
     ...(REDIS_URL ? [{
       key: Modules.EVENT_BUS,
@@ -105,15 +161,13 @@ const medusaConfig = {
               from: SENDGRID_FROM_EMAIL,
             }
           }] : []),
-          ...(RESEND_API_KEY && RESEND_FROM_EMAIL ? [{
-            resolve: './src/modules/email-notifications',
-            id: 'resend',
+          {
+            resolve: "@medusajs/medusa/notification-local",
+            id: "notification",
             options: {
-              channels: ['email'],
-              api_key: RESEND_API_KEY,
-              from: RESEND_FROM_EMAIL,
+              channels: ["feed"],
             },
-          }] : []),
+          },
         ]
       }
     }] : []),
@@ -135,7 +189,7 @@ const medusaConfig = {
     }] : [])
   ],
   plugins: [
-  ...(MEILISEARCH_HOST && MEILISEARCH_ADMIN_KEY ? [{
+    ...(MEILISEARCH_HOST && MEILISEARCH_ADMIN_KEY ? [{
       resolve: '@rokmohar/medusa-plugin-meilisearch',
       options: {
         config: {
