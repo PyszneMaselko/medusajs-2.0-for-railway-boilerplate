@@ -14,7 +14,11 @@ type PostAdminRecoverOrderitemPromptType = z.infer<typeof PostAdminRecoverOrderi
   ) => {
     const { result } = await linkfetchedOrderitemPromptWorkflow(req.scope)
       .run({
-        input: req.validatedBody,
+        input: {
+          orderitem_id: req.validatedBody.orderitem_id,
+          product_id: req.validatedBody.product_id,
+          customAttributes: req.validatedBody.customAttributes,
+        }
       })
   
     res.json( result )

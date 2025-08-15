@@ -15,7 +15,7 @@ type PostAdminCreateTempDocumentType = z.infer<typeof DeleteAdminDeleteTempDocum
   ) => {
     const { result } = await deleteTempDocumentWorkflow(req.scope)
       .run({
-        input: req.validatedBody
+        input: { id: req.validatedBody.id }
       })
   
     res.json({ document: result })

@@ -15,7 +15,7 @@ type PostAdminCreateTempDocumentType = z.infer<typeof PostAdminCreateTempDocumen
   ) => {
     const { result } = await createTempDocumentWorkflow(req.scope)
       .run({
-        input: req.validatedBody
+        input: { documentPrompt: req.validatedBody.documentPrompt }
       })
   
     res.json({ document: result })

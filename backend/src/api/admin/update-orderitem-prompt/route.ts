@@ -14,7 +14,10 @@ type PutAdminUpdateOrderitemPromptType = z.infer<typeof PutAdminUpdateOrderitemP
   ) => {
     const { result } = await updateOrderitemPromptWorkflow(req.scope)
       .run({
-        input: req.validatedBody,
+        input: {
+          id: req.validatedBody.id,
+          prompt: req.validatedBody.prompt,
+        }
       })
   
     res.json( result )

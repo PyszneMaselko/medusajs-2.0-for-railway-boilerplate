@@ -1,5 +1,5 @@
 import { z } from "zod"
 
 export const PostAdminCreatePrompt = z.object({
-  prompt: z.string(),
+  prompt: z.string().nonempty(),
 })

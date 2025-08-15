@@ -8,6 +8,7 @@ const DocumentZodType = z.object({
     pdf_file_url: z.string(),
     status: z.enum(["-", "Error", "Ordered", "AI generated", "Uploaded manually", "Confirmed", "Sent"]),
     is_temporary: z.boolean(),
+    chat_history: z.any().optional(),
     created_at: z.coerce.date(),
     updated_at: z.coerce.date(),
     deleted_at: z.coerce.date().nullable(),
