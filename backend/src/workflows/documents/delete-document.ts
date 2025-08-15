@@ -6,9 +6,7 @@ export type WorkflowInput = {
 }
 
 const deleteTempDocumentWorkflow = createWorkflow(
-    {
-        name: "delete-document",
-    },
+    "delete-temp-document",
     (input: WorkflowInput) => {
 
         const result = deleteDocumentStep(input.id)

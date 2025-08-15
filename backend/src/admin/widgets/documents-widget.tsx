@@ -5,7 +5,7 @@ import { Container, Heading, Text } from "@medusajs/ui"
 import { ActionsButton } from "./components/ActionsButton"
 import { StatusBadge as CustomBadge } from "./components/StatusBadge"
 import { OrderWithDocument } from "../../types/global"
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, QueryClientProvider } from "@tanstack/react-query"
 import { sdk } from "../lib/sdk"
 import {
   DetailWidgetProps,

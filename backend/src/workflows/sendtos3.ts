@@ -1,3 +1,4 @@
+import { container } from "@medusajs/framework"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { createWorkflow, WorkflowResponse, transform } from "@medusajs/framework/workflows-sdk"
 import { uploadFilesWorkflow } from "@medusajs/medusa/core-flows"
@@ -12,6 +13,9 @@ type WorkflowInput = {
     "send-bucket",
     (input: WorkflowInput) => {
 
+      const logger = container.resolve("logger")
+      logger.info("UPDLOADING TO S3")
+
       const result = uploadFilesWorkflow
       .runAsStep({
         input: {
@@ -23,6 +27,8 @@ type WorkflowInput = {
           }]
         }
       })
+
+      logger.info("After upload")
       
       return new WorkflowResponse({
           fileDataArray: result,
