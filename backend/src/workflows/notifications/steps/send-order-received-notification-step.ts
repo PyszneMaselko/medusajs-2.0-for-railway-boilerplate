@@ -6,10 +6,7 @@ import {
     INotificationModuleService,
 } from "@medusajs/framework/types"
 import { ModuleRegistrationName } from "@medusajs/framework/utils"
-import { Document } from "../../../modules/documents/models/document"
-import { InferTypeOf, Attachment } from "@medusajs/framework/types"
 import { loadEnv } from '@medusajs/framework/utils'
-import { OrderLineItem } from "../../../../.medusa/types/query-entry-points"
 
 loadEnv(process.env.cd || 'development', process.cwd())
 
