@@ -15,13 +15,30 @@ export const createDocumentStep = createStep(
 
     let document;
 
+    const ALLOWED_STATUSES = [
+      "-",
+      "Error",
+      "Ordered",
+      "AI generated",
+      "Uploaded manually",
+      "Confirmed",
+      "Sent"
+    ] as const;
+
+    type DocumentStatus = typeof ALLOWED_STATUSES[number];
+
+    const parsedStatus: DocumentStatus =
+      ALLOWED_STATUSES.includes(input.status as DocumentStatus)
+        ? (input.status as DocumentStatus)
+        : "-";
+
     if (input.first_prompt) {
       document = await documentModuleService.createDocuments({
         docx_file_id: input.docx_file_id,
         docx_file_url: input.docx_file_url,
         pdf_file_id: input.pdf_file_id,
         pdf_file_url: input.pdf_file_url,
-        status: input.status,
+        status: parsedStatus,
         is_temporary: input.is_temporary,
         chat_history: { history: [{ role: "user", content: input.first_prompt }] },
       })
@@ -31,7 +48,7 @@ export const createDocumentStep = createStep(
         docx_file_url: input.docx_file_url,
         pdf_file_id: input.pdf_file_id,
         pdf_file_url: input.pdf_file_url,
-        status: input.status,
+        status: parsedStatus,
         is_temporary: input.is_temporary,
         chat_history: { history: [] },
       })
