@@ -26,14 +26,17 @@ WORKDIR /app
 # Kopiujemy pliki manifestów najpierw (lepsze cache)
 COPY package.json pnpm-lock.yaml ./
 
-# Instalujemy zależności produkcyjne
-RUN pnpm install --frozen-lockfile --prod
+# Instalujemy WSZYSTKIE zależności, także devDependencies
+RUN pnpm install --frozen-lockfile
 
 # Kopiujemy cały kod backendu
 COPY . .
 
-# Budujemy projekt Medusa (jeśli masz proces build)
+# Budujemy projekt Medusa (ważne, żeby mieć TS w środku!)
 RUN pnpm run build
+
+# Na tym etapie możesz usunąć devDependencies, żeby obraz był lżejszy
+RUN pnpm prune --prod
 
 # Eksponujemy port backendu (domyślnie 9000 w Medusa)
 EXPOSE 9000
