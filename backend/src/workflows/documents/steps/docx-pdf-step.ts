@@ -24,6 +24,7 @@ export const createPdfFromDocxStep = createStep(
             const docxBuf = Buffer.from(await response.arrayBuffer())
 
             // libre test
+            console.log('Test Libreoffice');
             const libre = require('libreoffice-convert');
             libre.convertAsync = require('util').promisify(libre.convert);
 
