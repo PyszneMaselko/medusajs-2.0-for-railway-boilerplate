@@ -1,5 +1,2 @@
 [phases.setup]
 nixPkgs = ['...', 'libreoffice']
-
-[start]
-cmd = ['...', 'echo "Looking for soffice..." && \ find / -name soffice 2>/dev/null && \ echo "Soffice search complete." && \']
