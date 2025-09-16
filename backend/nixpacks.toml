@@ -1,5 +1,5 @@
 [phases.setup]
-nixPkgs = ['...', 'libreoffice', 'msttcorefonts']
+nixPkgs = ['...', 'libreoffice', "liberation_ttf", "dejavu_fonts", "noto-fonts"]
 
 [phases.install]
 cmds = ["...",
