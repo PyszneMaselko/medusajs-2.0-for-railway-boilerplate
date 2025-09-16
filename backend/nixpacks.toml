@@ -1,2 +1,7 @@
 [phases.setup]
 nixPkgs = ['...', 'libreoffice']
+
+[phases.install]
+cmds = [
+  "ln -s $(which soffice) /usr/bin/soffice || true"
+]
