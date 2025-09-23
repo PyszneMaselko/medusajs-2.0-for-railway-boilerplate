@@ -62,3 +62,7 @@ export const config = defineRouteConfig({
 })
 
 export default GenerateDocPage
+
+export const handle = {
+  breadcrumb: () => "Generate Document",
+}

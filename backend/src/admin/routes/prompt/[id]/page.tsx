@@ -42,7 +42,7 @@ async function updatePrompt(input: PromptRequestType) {
 
     const data = await res.json();
   } catch (error) {
-    
+
   }
 }
 
@@ -107,3 +107,9 @@ const PromptPage = () => {
 }
 
 export default PromptPage
+
+export const handle = {
+  breadcrumb: () => {
+    return "Product prompt"
+  }
+}

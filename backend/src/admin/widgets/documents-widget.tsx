@@ -35,7 +35,7 @@ const ProductWidget = ({
   const columnHelper = createDataTableColumnHelper<OrderWithDocument>()
   const columns = [
     columnHelper.accessor("product_title", {
-      header: "Document",
+      header: "Ordered documents",
     }),
     columnHelper.accessor("document.status", {
       header: "Status",
@@ -72,7 +72,6 @@ const ProductWidget = ({
           </Heading> */}
         {/* <Heading level="h2">Ordered documents</Heading> */}
         <DataTable instance={table}>
-          <Heading level="h2" className="py-4">Ordered documents</Heading>
           {/* <DataTable.Toolbar className="flex flex-col items-start justify-between gap-0 md:flex-row md:items-center">
                         <Heading level="h2">Ordered documents</Heading>
                     </DataTable.Toolbar> */}

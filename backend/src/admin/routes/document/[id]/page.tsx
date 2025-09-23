@@ -1,5 +1,5 @@
 import { Container, Button, Text, } from "@medusajs/ui"
-import { ArrowDownTray } from "@medusajs/icons"
+import { ArrowDownTray, ArrowUturnLeft } from "@medusajs/icons"
 import { useParams } from "react-router-dom"
 import {
   Link,
@@ -10,7 +10,7 @@ import FileUploadDrawer from "../components/FileUploadDrawer"
 import StatusBadge from "../components/StatusBadge"
 import PromptBox from "../components/PromptBox"
 import { ConfirmButton } from "../components/ConfirmButton"
-import { useLocation } from "react-router-dom";
+import { useLocation, UIMatch, useLoaderData } from "react-router-dom";
 import { OrderWithDocument } from "../../../../types/global"
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -139,7 +139,7 @@ const DocumentPage = () => {
             refetchFunc={refetchOrderItem}
             product_id={orderItem.product_id ? orderItem.product_id : undefined}
             customAttributes={orderItem.metadata ? orderItem.metadata : undefined}
-            />
+          />
         </Container>
       </div>
     </>
@@ -148,3 +148,16 @@ const DocumentPage = () => {
 
 
 export default DocumentPage
+
+export const handle = {
+  breadcrumb: () => {
+    const location = useLocation();
+    const orderID = location.state?.orderData.id as string;
+    return <>
+    <Button asChild size="small" variant="transparent" className="text-ui-fg-muted hover:text-ui-fg-base">
+      <Link to={`/orders/${orderID}`}>
+        <ArrowUturnLeft className="mr-1" /> Order #{location.state?.orderData.display_id}
+      </Link>
+    </Button>
+  </>}
+}

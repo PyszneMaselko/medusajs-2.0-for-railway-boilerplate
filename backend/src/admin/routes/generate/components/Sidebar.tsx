@@ -56,7 +56,7 @@ const Sidebar: React.FC<PDFViewerProps> = ({ setDocumentFunc }) => {
     async function deleteFile(id: string) {
         console.log(`Deleting: ${id}`);
 
-        const res = await fetch('http://localhost:9000/admin/delete-temp-document', {
+        const res = await fetch(`${__BACKEND_URL__}/admin/delete-temp-document`, {
             method: 'DELETE',
             headers: {
                 'Content-Type': 'application/json',

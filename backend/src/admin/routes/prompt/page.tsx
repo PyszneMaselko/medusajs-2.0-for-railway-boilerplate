@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { 
   Container,
 } from "@medusajs/ui"
-import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query"
 import { sdk } from "../../lib/sdk"
 import { useMemo, useState } from "react"
 import { 
@@ -20,6 +20,7 @@ type Prompt = {
     prompt: string
     products: any
 }
+
 type PromptsResponse = {
     prompts: Prompt[]
     count: number
@@ -83,7 +84,7 @@ const table = useDataTable({
       onPaginationChange: setPagination,
     },
     onRowClick: (event, row) => {
-        navigate(`/prompt/${row.id}`, { state: { prompt_id: row.id } })
+        navigate(`/prompt/${row.id}`, { state: { prompt_id: row.id, prompt_content: row.products} })
       }
   })
 
@@ -107,3 +108,7 @@ export const config = defineRouteConfig({
 })
 
 export default PromptsPage
+
+export const handle = {
+  breadcrumb: () => "Prompts",
+}

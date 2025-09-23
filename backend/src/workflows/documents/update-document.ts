@@ -57,7 +57,7 @@ const updateDocument = createWorkflow(
     const deleteResult = when(
       input,
       () => {
-        return fetchedOrderItem.document != undefined
+        return fetchedOrderItem.document !== undefined
       }
     ).then(() => {
       const deleteFilesResult = deleteFilesWorkflow.runAsStep({

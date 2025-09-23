@@ -7,6 +7,7 @@ import DocumentModuleService from "../../../modules/documents/service"
 import { deleteFilesWorkflow } from "@medusajs/medusa/core-flows"
 
 
+
 export const deleteDocumentStep = createStep(
   "delete-document-step",
   async (id: string | undefined, { container }) => {
@@ -18,7 +19,9 @@ export const deleteDocumentStep = createStep(
 
     let document: void | null
 
-    if (id) {
+    if (!id) return new StepResponse(null)
+
+    else {
       const fetchedDocument = await documentModuleService.retrieveDocument(id)
       if (fetchedDocument) {
         const result = deleteFilesWorkflow.run({
@@ -30,12 +33,8 @@ export const deleteDocumentStep = createStep(
       }
       document = await documentModuleService.deleteDocuments(id);
       // logger.info(`-- DELETED DOCUMENT: ${id}`);
-    }
-    else {
-      document = null
-      // logger.info(`-- NO DOCUMENT DELETION`);
-    }
 
-    return new StepResponse(document)
+      return new StepResponse(fetchedDocument)
+    }
   }
 )
