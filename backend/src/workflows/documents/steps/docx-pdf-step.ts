@@ -2,6 +2,7 @@ import {
     createStep,
     StepResponse,
 } from "@medusajs/framework/workflows-sdk"
+import { promisify } from "util";
 
 export const createPdfFromDocxStep = createStep(
     "docx-pdf-step",
@@ -26,9 +27,10 @@ export const createPdfFromDocxStep = createStep(
             // libre test
             console.log('Test Libreoffice');
             const libre = require('libreoffice-convert');
-            libre.convertAsync = require('util').promisify(libre.convert);
+            const convertAsync = promisify(libre.convert);
+            // libre.convertAsync = require('util').promisify(libre.convert);
 
-            let pdfBuf = await libre.convertAsync(docxBuf, ".pdf", undefined);
+            let pdfBuf = await convertAsync(docxBuf, ".pdf", undefined);
             // libre test
 
             // Zwracamy wynik w formacie StepResponse
