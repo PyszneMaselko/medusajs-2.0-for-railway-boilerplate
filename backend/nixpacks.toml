@@ -1,8 +1,9 @@
 [phases.setup]
-nixPkgs = ['...', 'libreoffice', 'openjdk', "liberation_ttf", "dejavu_fonts", "noto-fonts"]
+nixPkgs = ['...', 'libreoffice', 'openjdk', "fontconfig", "liberation_ttf", "dejavu_fonts", "noto-fonts"]
 
 [phases.install]
 cmds = [
   "...",
-  "ln -s $(which soffice) /usr/bin/soffice || true"
+  "ln -s $(which soffice) /usr/bin/soffice || true",
+  "fc-cache -f -v"
 ]
