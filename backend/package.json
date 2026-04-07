@@ -43,6 +43,7 @@
     "libreoffice-convert": "^1.6.1",
     "medusajs-launch-utils": "^0.0.17",
     "minio": "^8.0.3",
+    "next": "^15.1.11",
     "openai": "^5.12.2",
     "pg": "^8.13.1",
     "react-router": "6.20.1",
