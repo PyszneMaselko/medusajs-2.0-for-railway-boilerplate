@@ -4,6 +4,8 @@ nixPkgs = ['...', 'libreoffice', 'openjdk', "fontconfig", "liberation_ttf", "dej
 [phases.install]
 cmds = [
   "...",
-  "ln -s $(which soffice) /usr/bin/soffice || true",
-  "fc-cache -f -v"
+  "export FONTCONFIG_FILE=$(find /nix/store -name fonts.conf | head -n 1)",
+  "export FONTCONFIG_PATH=$(dirname $FONTCONFIG_FILE)",
+  "fc-cache -f -v",
+  "ln -s $(which soffice) /usr/bin/soffice || true"
 ]
