@@ -23,12 +23,19 @@ type ProductActionsProps = {
 }
 
 const optionsAsKeymap = (variantOptions: any) => {
-  return variantOptions?.reduce((acc: Record<string, string | undefined>, varopt: any) => {
-    if (varopt.option && varopt.value !== null && varopt.value !== undefined) {
-      acc[varopt.option.title] = varopt.value
-    }
-    return acc
-  }, {})
+  return variantOptions?.reduce(
+    (acc: Record<string, string | undefined>, varopt: any) => {
+      if (
+        varopt.option &&
+        varopt.value !== null &&
+        varopt.value !== undefined
+      ) {
+        acc[varopt.option.title] = varopt.value
+      }
+      return acc
+    },
+    {}
+  )
 }
 
 export default function ProductActions({
@@ -101,6 +108,12 @@ export default function ProductActions({
 
     setIsAdding(true)
 
+    const formFields: FormFieldsType = {
+      name: nameRef.current?.value || "not given Name",
+      surname: surnameRef.current?.value || "not given Surname",
+      message: messageRef.current?.value || "not given Message",
+    }
+
     await addToCart({
       variantId: selectedVariant.id,
       quantity: 1,
@@ -117,11 +130,11 @@ export default function ProductActions({
   const surnameRef = useRef<HTMLInputElement | null>(null)
   const messageRef = useRef<HTMLInputElement | null>(null)
 
-  const formFields: FormFieldsType = {
-    name: nameRef.current?.value || "not given Name",
-    surname: surnameRef.current?.value || "not given Surname",
-    message: messageRef.current?.value || "not given Message",
-  }
+  // const formFields: FormFieldsType = {
+  //   name: nameRef.current?.value || "not given Name",
+  //   surname: surnameRef.current?.value || "not given Surname",
+  //   message: messageRef.current?.value || "not given Message",
+  // }
 
   return (
     <>
@@ -164,8 +177,8 @@ export default function ProductActions({
           {!selectedVariant
             ? "Select variant"
             : !inStock
-              ? "Out of stock"
-              : "Add to cart"}
+            ? "Out of stock"
+            : "Add to cart"}
         </Button>
         <MobileActions
           product={product}
